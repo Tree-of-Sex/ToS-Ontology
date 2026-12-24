@@ -18,9 +18,9 @@ import_group:
     #- id: po
     #  make_base: true
     - id: ro
-      use_base: true
+      use_variant: base
     - id: pato
-      use_base: true
+      use_variant: base
     #- id: bfo
     #  make_base: true
     #- id: oba
@@ -37,20 +37,21 @@ components:
       use_template: true
       templates:
         - toso-core.tsv
-robot_report:
-  custom_profile: false
-  custom_sparql_checks:
-    - owldef-self-reference
-    - iri-range
-    - label-with-iri
-    - multiple-replaced_by
-    - dc-properties
-  ensure_owl2dl_profile: true
-  fail_on: ERROR
-  release_reports: false
-  report_on:
-    - edit
-  sparql_test_on:
-    - edit
-  use_labels: true
-  use_base_iris: true
+robot:
+  report:
+    custom_profile: false
+    custom_sparql_checks:
+      - owldef-self-reference
+      - iri-range
+      - label-with-iri
+      - multiple-replaced_by
+      - dc-properties
+    ensure_owl2dl_profile: true
+    fail_on: ERROR
+    release_reports: false
+    report_on:
+      - edit
+    sparql_test_on:
+      - edit
+    use_labels: true
+    use_base_iris: true
